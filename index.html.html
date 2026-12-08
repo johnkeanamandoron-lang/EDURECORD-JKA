@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Attendance — White Linen</title>
+  <style>
+    /* ====================================================================
+       WHITE LINEN EDITORIAL DESIGN TOKENS & BASE STYLES
+       Zero external network dependencies (100% self-contained)
+    ==================================================================== */
+    :root {
+      --linen-bg: #faf8f5;
+      --linen-warm: #f5f1eb;
+      --card-bg: #ffffff;
+      --hairline: #e7e0d6;
+      --hairline-strong: #d6ccc0;
+      --blush: #f5ddd4;
+      --blush-deep: #e8c4b6;
+      --ink: #2c2723;
+      --taupe: #736a60;
+      --taupe-soft: #968c80;
+      --olive: #4b6353;
+      --olive-bg: #eef3ef;
+      --amber: #8a5a24;
+      --amber-bg: #fbf2e6;
+      --rose: #943b3b;
+      --rose-bg: #fbeceb;
+      --slate-info: #3f596b;
+      --slate-info-bg: #edf3f7;
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--linen-bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-ed {
+      font-family: var(--serif);
+    }
+
+    .font-mono-num {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    /* Tactile touch-friendly controls */
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .btn,
+    button {
+      min-height: 44px;
+      touch-action: manipulation;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:active,
+    button:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #403832;
+      border-color: #403832;
+    }
+
+    .btn-blush {
+      background: var(--blush);
+      color: var(--ink);
+      border-color: var(--blush-deep);
+    }
+
+    .btn-blush:hover {
+      background: #efd0c5;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--taupe);
+    }
+
+    .btn-ghost:hover {
+      background: var(--linen-warm);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: #e9c5c5;
+    }
+
+    .btn-danger:hover {
+      background: #f5d8d6;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--linen-bg);
+      color: var(--ink);
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field:focus {
+      background: var(--card-bg);
+      border-color: var(--ink);
+    }
+
+    textarea.field {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Strict screen and modal visibility rules */
+    .screen {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .screen.is-active {
+      display: block !important;
+      pointer-events: auto !important;
+    }
+
+    .modal-backdrop {
+      display: none !important;
+      pointer-events: none !important;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(44, 39, 35, 0.44);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex !important;
+      pointer-events: auto !important;
+    }
+
+    /* Outer shell & Phone View mode */
+    #app-outer {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--linen-bg);
+      transition: max-width 0.2s ease, margin 0.2s ease;
+    }
+
+    body.phone-view {
+      background: #e9e2d8;
+      padding: 16px 0 36px;
+    }
+
+    body.phone-view #app-outer {
+      max-width: 430px;
+      min-height: 820px;
+      margin: 0 auto;
+      border: 6px solid var(--ink);
+      border-radius: 36px;
+      overflow-x: hidden;
+      box-shadow: 0 24px 60px rgba(44, 39, 35, 0.16);
+    }
+
+    /* Portal styling */
+    .portal-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      background:
+        radial-gradient(circle at top right, rgba(245, 221, 212, 0.55), transparent 48%),
+        linear-gradient(180deg, var(--linen-bg) 0%, var(--linen-warm) 100%);
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      padding: 32px 26px;
+      box-shadow: 0 12px 32px rgba(44, 39, 35, 0.05);
+    }
+
+    @keyframes linen-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-card {
+      animation: linen-shake 0.36s ease;
+    }
+
+    /* Notices */
+    .notice {
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .notice-error {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: #ebc5c3;
+    }
+
+    .notice-success {
+      background: var(--olive-bg);
+      color: var(--olive);
+      border-color: #c8dacd;
+    }
+
+    .notice-warning {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #ebd6b6;
+    }
+
+    .notice-info {
+      background: var(--slate-info-bg);
+      color: var(--slate-info);
+      border-color: #c8dae6;
+    }
+
+    /* Workspace layout */
+    .ws-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .ws-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--taupe);
+      border: 1px solid var(--hairline);
+      white-space: nowrap;
+      padding: 0 16px;
+    }
+
+    .tab-btn.is-active {
+      background: var(--blush);
+      color: var(--ink);
+      border-color: var(--blush-deep);
+      font-weight: 700;
+    }
+
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(44, 39, 35, 0.03);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: var(--linen-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--linen-warm);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .badge-present {
+      background: var(--olive-bg);
+      color: var(--olive);
+      border-color: #c8dacd;
+    }
+
+    .badge-late {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #ebd6b6;
+    }
+
+    .badge-absent {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: #ebc5c3;
+    }
+
+    .badge-excused {
+      background: var(--slate-info-bg);
+      color: var(--slate-info);
+      border-color: #c8dae6;
+    }
+
+    .badge-unset {
+      background: var(--linen-warm);
+      color: var(--taupe);
+      border-color: var(--hairline);
+    }
+
+    /* Table & Daily Chart */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      background: var(--card-bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--linen-warm);
+      color: var(--taupe);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .day-cell-btn {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+
+    .day-cell-p {
+      background: var(--olive-bg);
+      color: var(--olive);
+      border-color: #bfd4c4;
+    }
+
+    .day-cell-l {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #e4cca8;
+    }
+
+    .day-cell-a {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: #e4b8b5;
+    }
+
+    .day-cell-e {
+      background: var(--slate-info-bg);
+      color: var(--slate-info);
+      border-color: #bfd4e2;
+    }
+
+    .day-cell-u {
+      background: var(--linen-bg);
+      color: var(--taupe-soft);
+      border-color: var(--hairline);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(44, 39, 35, 0.16);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body, #app-outer, .panel-card, .table-scroll {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .screen.is-active {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-outer">
+
+    <!-- ==================================================================
+         1. FOCUSED WHITE LINEN ENTRY PORTAL (#screen-login)
+    ================================================================== -->
+    <section id="screen-login" class="screen is-active">
+      <div class="portal-wrap">
+        <div id="login-card" class="portal-card">
+          <div style="text-align: center; margin-bottom: 22px;">
+            <div class="eyebrow">White Linen Attendance</div>
+            <h1 class="font-serif-ed" style="font-size: 28px; font-weight: 400; margin: 6px 0 0; line-height: 1.2;">
+              Class Record Sign In
+            </h1>
+          </div>
+
+          <div id="login-notice" class="notice" style="display: none; margin-bottom: 16px;">
+            <span id="login-notice-text"></span>
+            <button type="button" class="btn-ghost" data-dismiss-notice="login-notice" style="min-height: 32px; padding: 0 10px;">
+              Dismiss
+            </button>
+          </div>
+
+          <form id="form-login" novalidate style="display: grid; gap: 14px;">
+            <div>
+              <label for="login-email" class="eyebrow" style="display: block; margin-bottom: 6px;">
+                Gmail Address
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autocomplete="email"
+                placeholder="teacher@gmail.com"
+                class="field"
+              />
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <label for="login-password" class="eyebrow">
+                  Password
+                </label>
+                <button
+                  type="button"
+                  id="btn-open-forgot"
+                  class="btn-ghost"
+                  style="min-height: 32px; padding: 0 8px; font-size: 12px; text-decoration: underline;"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                class="field"
+              />
+            </div>
+
+            <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+              Sign In
+            </button>
+          </form>
+
+          <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hairline); text-align: center;">
+            <button type="button" id="btn-open-create-account" class="btn btn-blush" style="width: 100%;">
+              Create Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. CLASSROOM WORKSPACE (#screen-app)
+    ================================================================== -->
+    <section id="screen-app" class="screen">
+      <header class="ws-header no-print">
+        <div class="ws-container">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 6px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span id="ws-class-title" class="font-serif-ed" style="font-size: 22px; font-weight: 400;">
+                  Class Record
+                </span>
+                <span id="ws-schedule-pill" class="badge badge-unset font-mono-num"></span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--taupe); margin-top: 2px;">
+                <span id="ws-teacher-email" class="font-mono-num"></span>
+                <span>·</span>
+                <span id="ws-live-clock" class="font-mono-num" style="font-weight: 600; color: var(--ink);">--:--:--</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+              <button type="button" id="btn-open-records">Class Records</button>
+              <button type="button" id="btn-open-sync">Sync JSON</button>
+              <button type="button" id="btn-toggle-phone-view">Phone View</button>
+              <button type="button" id="btn-sign-out" class="btn-danger">Sign Out</button>
+            </div>
+          </div>
+
+          <nav class="tab-bar" aria-label="Classroom Navigation">
+            <button type="button" class="tab-btn is-active" data-tab="checkin">Check-In / Out</button>
+            <button type="button" class="tab-btn" data-tab="dashboard">Dashboard</button>
+            <button type="button" class="tab-btn" data-tab="chart">Daily Chart</button>
+            <button type="button" class="tab-btn" data-tab="students">Students &amp; Photos</button>
+            <button type="button" class="tab-btn" data-tab="audit">Audit Log</button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="ws-container" style="padding-top: 20px; padding-bottom: 44px;">
+        <div id="app-notice" class="notice" style="display: none; margin-bottom: 18px;">
+          <span id="app-notice-text"></span>
+          <button type="button" class="btn-ghost" data-dismiss-notice="app-notice" style="min-height: 32px; padding: 0 10px;">
+            Dismiss
+          </button>
+        </div>
+
+        <!-- TAB 1: CHECK-IN / OUT -->
+        <div id="tab-checkin" class="tab-panel">
+          <div class="grid-2">
+            <div class="panel-card" style="display: grid; gap: 14px; align-content: start;">
+              <div>
+                <div class="eyebrow">Attendance Desk</div>
+                <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+                  Check-In &amp; Check-Out
+                </h2>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                  <label for="checkin-date" class="eyebrow" style="display: block; margin-bottom: 6px;">Date</label>
+                  <input id="checkin-date" type="date" class="field font-mono-num" />
+                </div>
+                <div>
+                  <label class="eyebrow" style="display: block; margin-bottom: 6px;">Mode</label>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                    <button type="button" id="btn-mode-in" class="btn-primary">IN</button>
+                    <button type="button" id="btn-mode-out">OUT</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="checkin-search" class="eyebrow" style="display: block; margin-bottom: 6px;">
+                  Find Student by Name or ID
+                </label>
+                <input
+                  id="checkin-search"
+                  type="text"
+                  placeholder="Search name or student ID..."
+                  class="field"
+                />
+              </div>
+
+              <div id="checkin-selected-box" style="border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; background: var(--linen-bg);">
+                <div style="font-size: 13px; color: var(--taupe); text-align: center;">
+                  Select a student on the right or tap IN / OUT on any row.
+                </div>
+              </div>
+
+              <div id="checkin-last-feedback" style="border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; background: var(--linen-warm); font-size: 13px; color: var(--taupe);">
+                No check-in or check-out logged yet.
+              </div>
+            </div>
+
+            <div class="panel-card" style="display: grid; gap: 12px; align-content: start;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <h3 class="font-serif-ed" style="font-size: 20px; font-weight: 400; margin: 0;">Roster</h3>
+                <span id="checkin-roster-count" class="font-mono-num" style="font-size: 12px; color: var(--taupe);"></span>
+              </div>
+              <div id="checkin-roster-list" style="display: grid; gap: 10px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: DASHBOARD -->
+        <div id="tab-dashboard" class="tab-panel" style="display: none;">
+          <div class="panel-card" style="display: grid; gap: 18px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <div class="eyebrow">Daily Summary &amp; Overrides</div>
+                <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+                  Attendance Dashboard
+                </h2>
+              </div>
+              <div>
+                <label for="dashboard-date" class="eyebrow" style="margin-right: 8px;">Date</label>
+                <input id="dashboard-date" type="date" class="field font-mono-num" style="width: auto; display: inline-block;" />
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-tile">
+                <div class="eyebrow">All</div>
+                <div id="stat-all" class="font-mono-num" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="eyebrow" style="color: var(--olive);">Present</div>
+                <div id="stat-present" class="font-mono-num" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="eyebrow" style="color: var(--amber);">Late</div>
+                <div id="stat-late" class="font-mono-num" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="eyebrow" style="color: var(--rose);">Absent</div>
+                <div id="stat-absent" class="font-mono-num" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="eyebrow" style="color: var(--slate-info);">Excused</div>
+                <div id="stat-excused" class="font-mono-num" style="font-size: 24px; font-weight: 700; margin-top: 4px;">0</div>
+              </div>
+            </div>
+
+            <div id="dashboard-filter-bar" style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" class="tab-btn is-active" data-filter="ALL">All</button>
+              <button type="button" class="tab-btn" data-filter="present">Present</button>
+              <button type="button" class="tab-btn" data-filter="late">Late</button>
+              <button type="button" class="tab-btn" data-filter="absent">Absent</button>
+              <button type="button" class="tab-btn" data-filter="excused">Excused</button>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Times</th>
+                    <th>Status</th>
+                    <th>Override (Reason Required)</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DAILY CLASS CHART -->
+        <div id="tab-chart" class="tab-panel" style="display: none;">
+          <div class="panel-card" style="display: grid; gap: 16px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;" class="no-print">
+              <div>
+                <div class="eyebrow">Monthly Grid</div>
+                <h2 id="chart-title" class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+                  Daily Class Chart
+                </h2>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <input id="chart-month" type="month" class="field font-mono-num" style="width: auto;" />
+                <button type="button" id="btn-export-csv" class="btn-blush">Download CSV</button>
+                <button type="button" id="btn-print-chart">Print</button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px;">
+              <span class="badge badge-present">P · Present</span>
+              <span class="badge badge-late">L · Late</span>
+              <span class="badge badge-absent">A · Absent</span>
+              <span class="badge badge-excused">E · Excused</span>
+              <span class="badge badge-unset">· · Unset</span>
+              <span style="color: var(--taupe); margin-left: auto;">Click any day cell to cycle status &amp; log reason.</span>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead id="chart-thead"></thead>
+                <tbody id="chart-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: STUDENTS & PHOTOS -->
+        <div id="tab-students" class="tab-panel" style="display: none;">
+          <div class="panel-card" style="display: grid; gap: 18px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <div class="eyebrow">Roster &amp; Portraits</div>
+                <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+                  Students &amp; Photos
+                </h2>
+              </div>
+              <button type="button" id="btn-open-student-modal" class="btn-primary">
+                + Add Student
+              </button>
+            </div>
+
+            <div id="students-list" class="grid-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: AUDIT LOG -->
+        <div id="tab-audit" class="tab-panel" style="display: none;">
+          <div class="panel-card" style="display: grid; gap: 16px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;" class="no-print">
+              <div>
+                <div class="eyebrow">Record History</div>
+                <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+                  Audit Log
+                </h2>
+              </div>
+              <button type="button" id="btn-print-audit">Print</button>
+            </div>
+
+            <div id="audit-list" style="display: grid; gap: 10px;"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 1: CREATE ACCOUNT (#modal-create-account)
+  ================================================================== -->
+  <div id="modal-create-account" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">New Account &amp; Class</div>
+          <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Create Account
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-create-account">Close</button>
+      </div>
+
+      <div id="create-notice" class="notice" style="display: none;">
+        <span id="create-notice-text"></span>
+      </div>
+
+      <form id="form-create-account" novalidate style="display: grid; gap: 12px;">
+        <div>
+          <label for="create-email" class="eyebrow" style="display: block; margin-bottom: 6px;">Gmail Address</label>
+          <input id="create-email" type="email" placeholder="you@gmail.com" class="field" />
+        </div>
+
+        <div>
+          <label for="create-password" class="eyebrow" style="display: block; margin-bottom: 6px;">Password</label>
+          <input id="create-password" type="password" placeholder="At least 4 characters" class="field" />
+        </div>
+
+        <div>
+          <label for="create-class-name" class="eyebrow" style="display: block; margin-bottom: 6px;">Class Name</label>
+          <input id="create-class-name" type="text" placeholder="e.g. Grade 8 - Linen" class="field" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="create-start-time" class="eyebrow" style="display: block; margin-bottom: 6px;">Start Time</label>
+            <input id="create-start-time" type="time" value="07:30" class="field font-mono-num" />
+          </div>
+          <div>
+            <label for="create-grace-min" class="eyebrow" style="display: block; margin-bottom: 6px;">Grace (Min)</label>
+            <input id="create-grace-min" type="number" min="0" max="180" value="15" class="field font-mono-num" />
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+          <button type="button" data-close-modal="modal-create-account">Cancel</button>
+          <button type="submit" class="btn-primary">Create &amp; Enter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 2: FORGOT PASSWORD 2-STEP (#modal-forgot-password)
+  ================================================================== -->
+  <div id="modal-forgot-password" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">2-Step Recovery · 10-Min Code</div>
+          <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Forgot Password
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-forgot-password">Close</button>
+      </div>
+
+      <div id="forgot-notice" class="notice" style="display: none;">
+        <span id="forgot-notice-text"></span>
+      </div>
+
+      <!-- Step 1 -->
+      <form id="form-send-reset-code" novalidate style="background: var(--linen-bg); border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; display: grid; gap: 10px;">
+        <div class="eyebrow" style="color: var(--ink);">Step 1 · Send 6-Digit Gmail Code</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <input
+            id="forgot-email"
+            type="email"
+            placeholder="Registered Gmail address"
+            class="field"
+            style="flex: 1; min-width: 180px;"
+          />
+          <button type="submit" id="btn-send-reset-code" class="btn-primary">Send Reset Code</button>
+        </div>
+      </form>
+
+      <!-- In-App Gmail Reset Message Card -->
+      <div id="gmail-reset-message-card" style="display: none; background: var(--linen-warm); border: 1px solid var(--hairline-strong); border-radius: 18px; padding: 14px; display: grid; gap: 8px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span class="eyebrow" style="color: var(--ink);">Gmail Password Reset Message</span>
+          <span class="badge badge-present font-mono-num">Valid 10 Min</span>
+        </div>
+        <div style="font-size: 12px; color: var(--taupe);">
+          To: <span id="gmail-msg-recipient" class="font-mono-num" style="color: var(--ink);"></span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-bg); border: 1px solid var(--hairline); border-radius: 14px; padding: 10px 14px;">
+          <div>
+            <div class="eyebrow" style="font-size: 10px;">6-Digit Code</div>
+            <div id="gmail-msg-code" class="font-mono-num" style="font-size: 22px; font-weight: 700; letter-spacing: 0.2em;">------</div>
+          </div>
+          <button type="button" id="btn-fill-reset-code" class="btn-blush">Fill Code</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <form id="form-reset-password" novalidate style="border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; display: grid; gap: 10px;">
+        <div class="eyebrow" style="color: var(--ink);">Step 2 · Verify Code &amp; Set Password</div>
+
+        <div>
+          <label for="forgot-code" class="eyebrow" style="display: block; margin-bottom: 6px;">6-Digit Code</label>
+          <input
+            id="forgot-code"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="000000"
+            class="field font-mono-num"
+            style="letter-spacing: 0.2em; font-weight: 700;"
+          />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="forgot-new-pw" class="eyebrow" style="display: block; margin-bottom: 6px;">New Password</label>
+            <input id="forgot-new-pw" type="password" placeholder="Min. 4 chars" class="field" />
+          </div>
+          <div>
+            <label for="forgot-confirm-pw" class="eyebrow" style="display: block; margin-bottom: 6px;">Confirm Password</label>
+            <input id="forgot-confirm-pw" type="password" placeholder="Repeat password" class="field" />
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px;">
+          <button type="button" data-close-modal="modal-forgot-password">Cancel</button>
+          <button type="submit" class="btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 3: CLASS RECORDS SWITCHER & CREATOR (#modal-records)
+  ================================================================== -->
+  <div id="modal-records" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">Account Class Records</div>
+          <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Class Records
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-records">Close</button>
+      </div>
+
+      <div id="records-list" style="display: grid; gap: 8px; max-height: 200px; overflow-y: auto;"></div>
+
+      <form id="form-new-record" novalidate style="border-top: 1px solid var(--hairline); padding-top: 14px; display: grid; gap: 10px;">
+        <div class="eyebrow" style="color: var(--ink);">New Class Record</div>
+        <input id="new-record-name" type="text" placeholder="Class Name (e.g. Grade 9 - Linen)" class="field" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="new-record-start" class="eyebrow" style="display: block; margin-bottom: 6px;">Start Time</label>
+            <input id="new-record-start" type="time" value="07:30" class="field font-mono-num" />
+          </div>
+          <div>
+            <label for="new-record-grace" class="eyebrow" style="display: block; margin-bottom: 6px;">Grace (Min)</label>
+            <input id="new-record-grace" type="number" min="0" max="180" value="15" class="field font-mono-num" />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" data-close-modal="modal-records">Close</button>
+          <button type="submit" class="btn-primary">Create &amp; Switch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 4: CROSS-DEVICE SYNC JSON BACKUP (#modal-sync)
+  ================================================================== -->
+  <div id="modal-sync" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">Portable Backup</div>
+          <h2 class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Cross-Device Sync (JSON)
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-sync">Close</button>
+      </div>
+
+      <p style="font-size: 13px; color: var(--taupe); margin: 0;">
+        Export a JSON backup of your accounts, class records, students, photos, chart entries, and audit log, or import a backup on another device.
+      </p>
+
+      <div style="background: var(--linen-bg); border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; display: grid; gap: 8px;">
+        <div class="eyebrow" style="color: var(--ink);">Export JSON Backup</div>
+        <button type="button" id="btn-export-json" class="btn-primary" style="width: 100%;">
+          Export JSON Backup
+        </button>
+      </div>
+
+      <div style="background: var(--linen-bg); border: 1px solid var(--hairline); border-radius: 18px; padding: 14px; display: grid; gap: 8px;">
+        <label for="input-import-json" class="eyebrow" style="color: var(--ink);">Import JSON Backup</label>
+        <input id="input-import-json" type="file" accept=".json,application/json" class="field" style="padding: 8px 12px;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 5: ADD / EDIT STUDENT & 160x160 PHOTO (#modal-student)
+  ================================================================== -->
+  <div id="modal-student" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">Student Profile</div>
+          <h2 id="student-modal-heading" class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Add Student
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-student">Close</button>
+      </div>
+
+      <form id="form-student" novalidate style="display: grid; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px; background: var(--linen-bg); border: 1px solid var(--hairline); border-radius: 18px; padding: 12px;">
+          <div id="student-photo-preview" class="avatar-circle" style="width: 64px; height: 64px;">ST</div>
+          <div style="flex: 1; display: grid; gap: 6px;">
+            <label for="input-student-photo" class="eyebrow">Gallery Photo (160×160)</label>
+            <input id="input-student-photo" type="file" accept="image/*" style="font-size: 12px; color: var(--taupe);" />
+            <button type="button" id="btn-clear-student-photo" class="btn-ghost" style="min-height: 32px; padding: 0 8px; justify-content: flex-start; font-size: 12px;">
+              Remove Photo
+            </button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div>
+            <label for="student-name" class="eyebrow" style="display: block; margin-bottom: 6px;">Student Name</label>
+            <input id="student-name" type="text" placeholder="Full name" class="field" />
+          </div>
+          <div>
+            <label for="student-code" class="eyebrow" style="display: block; margin-bottom: 6px;">Student ID</label>
+            <input id="student-code" type="text" placeholder="e.g. 2026-005" class="field font-mono-num" />
+          </div>
+        </div>
+
+        <div>
+          <label for="student-id-status" class="eyebrow" style="display: block; margin-bottom: 6px;">ID Status</label>
+          <select id="student-id-status" class="field">
+            <option value="active">Active</option>
+            <option value="expired">Expired</option>
+            <option value="replaced">Replaced</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+          <button type="button" data-close-modal="modal-student">Cancel</button>
+          <button type="submit" class="btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODAL 6: REQUIRED REASON MODAL (#modal-reason)
+  ================================================================== -->
+  <div id="modal-reason" class="modal-backdrop">
+    <div class="modal-card" style="display: grid; gap: 14px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+        <div>
+          <div class="eyebrow">Audit Log Requirement</div>
+          <h2 id="reason-modal-title" class="font-serif-ed" style="font-size: 22px; font-weight: 400; margin: 4px 0 0;">
+            Reason Required
+          </h2>
+        </div>
+        <button type="button" class="btn-ghost" data-close-modal="modal-reason">Close</button>
+      </div>
+
+      <p id="reason-modal-desc" style="font-size: 13px; color: var(--taupe); margin: 0;"></p>
+
+      <form id="form-reason" novalidate style="display: grid; gap: 12px;">
+        <div>
+          <label for="reason-input" class="eyebrow" style="display: block; margin-bottom: 6px;">Reason</label>
+          <textarea id="reason-input" placeholder="Enter reason for this change..." class="field"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" data-close-modal="modal-reason">Cancel</button>
+          <button type="submit" class="btn-primary">Save &amp; Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================================================================
+         SAFE STORAGE (localStorage + IN-MEMORY FALLBACK MAP)
+      ================================================================== */
+      const STORAGE_KEY = 'white_linen_classroom_attendance_v1';
+      const memStore = new Map();
+
+      function storageRead() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const val = window.localStorage.getItem(STORAGE_KEY);
+            if (val !== null) {
+              memStore.set(STORAGE_KEY, val);
+              return val;
+            }
+          }
+        } catch (_) {
+          // Fallback to memStore when localStorage is restricted
+        }
+        return memStore.has(STORAGE_KEY) ? memStore.get(STORAGE_KEY) : null;
+      }
+
+      function storageWrite(raw) {
+        memStore.set(STORAGE_KEY, raw);
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, raw);
+          }
+        } catch (_) {
+          // Keep in memStore if writing to localStorage fails
+        }
+      }
+
+      /* ==================================================================
+         WEB AUDIO API TONES & TIME/TEXT HELPERS
+      ================================================================== */
+      function playToneSequence(freqs, stepSec, durationSec, type, gainPeak) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+            ctx.resume().catch(() => {});
+          }
+          const base = ctx.currentTime + 0.01;
+          freqs.forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = base + i * stepSec;
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(f, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(gainPeak || 0.08, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + durationSec);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + durationSec + 0.02);
+          });
+          setTimeout(() => {
+            if (typeof ctx.close === 'function') ctx.close().catch(() => {});
+          }, (freqs.length * stepSec + durationSec + 0.25) * 1000);
+        } catch (_) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      function playAlertTone() {
+        playToneSequence([330, 246.94], 0.13, 0.12, 'triangle', 0.09);
+      }
+
+      function playChimeTone() {
+        playToneSequence([523.25, 659.25], 0.11, 0.12, 'sine', 0.075);
+      }
+
+      function normalizeEmail(raw) {
+        return String(raw || '').trim().toLowerCase();
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getInitials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'ST';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function getDecDate(day) {
+        const yr = new Date().getFullYear();
+        const d = Math.max(1, Math.min(31, Number(day) || 1));
+        return `${yr}-12-${String(d).padStart(2, '0')}`;
+      }
+
+      function parseHHMM(hhmm) {
+        const [hStr, mStr] = String(hhmm || '07:30').split(':');
+        const h = parseInt(hStr, 10);
+        const m = parseInt(mStr, 10);
+        if (Number.isNaN(h) || Number.isNaN(m)) return 7 * 60 + 30;
+        return h * 60 + m;
+      }
+
+      function formatMins12h(totalMins) {
+        const w = ((totalMins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(w / 60);
+        const m = w % 60;
+        const ap = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+      }
+
+      function formatNow12h(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        const h24 = d.getHours();
+        const m = d.getMinutes();
+        const ap = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+      }
+
+      function formatClockLive(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date();
+        const h24 = d.getHours();
+        const m = String(d.getMinutes()).padStart(2, '0');
+        const s = String(d.getSeconds()).padStart(2, '0');
+        const ap = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${String(h12).padStart(2, '0')}:${m}:${s} ${ap}`;
+      }
+
+      /* ==================================================================
+         INITIAL ROSTER, DECEMBER DAYS 1-3 SEED DATA & STATE
+      ================================================================== */
+      function buildDefaultStudents() {
+        return [
+          {
+            uid: 'STU-NOAH',
+            studentId: '2026-001',
+            name: 'Noah',
+            idStatus: 'active',
+            photoDataUrl: ''
+          },
+          {
+            uid: 'STU-CLARA',
+            studentId: '2026-002',
+            name: 'Clara',
+            idStatus: 'active',
+            photoDataUrl: ''
+          },
+          {
+            uid: 'STU-LIAM',
+            studentId: '2026-003',
+            name: 'Liam',
+            idStatus: 'expired',
+            photoDataUrl: ''
+          }
+        ];
+      }
+
+      function buildInitialLogs(students) {
+        const d1 = getDecDate(1);
+        const d2 = getDecDate(2);
+        const d3 = getDecDate(3);
+        const logsByDate = { [d1]: {}, [d2]: {}, [d3]: {} };
+
+        const noah = students[0];
+        const clara = students[1];
+        const liam = students[2];
+
+        if (noah) {
+          // Noah marked Absent on Day 1 of December
+          logsByDate[d1][noah.uid] = { status: 'absent', timeIn: '—', timeOut: '—', reason: 'Absent on Day 1' };
+          logsByDate[d2][noah.uid] = { status: 'present', timeIn: '7:18 AM', timeOut: '3:30 PM', reason: 'Present on Day 2' };
+          logsByDate[d3][noah.uid] = { status: 'late', timeIn: '7:54 AM', timeOut: '3:30 PM', reason: 'Late on Day 3' };
+        }
+        if (clara) {
+          logsByDate[d1][clara.uid] = { status: 'present', timeIn: '7:12 AM', timeOut: '3:30 PM', reason: 'Present on Day 1' };
+          logsByDate[d2][clara.uid] = { status: 'present', timeIn: '7:15 AM', timeOut: '3:30 PM', reason: 'Present on Day 2' };
+          logsByDate[d3][clara.uid] = { status: 'present', timeIn: '7:10 AM', timeOut: '3:30 PM', reason: 'Present on Day 3' };
+        }
+        if (liam) {
+          logsByDate[d1][liam.uid] = { status: 'excused', timeIn: '—', timeOut: '—', reason: 'Excused on Day 1' };
+          logsByDate[d2][liam.uid] = { status: 'absent', timeIn: '—', timeOut: '—', reason: 'Absent on Day 2' };
+          logsByDate[d3][liam.uid] = { status: 'present', timeIn: '7:20 AM', timeOut: '3:30 PM', reason: 'Present on Day 3' };
+        }
+        return logsByDate;
+      }
+
+      function makeClassRecord({ recordId, className, startTime, graceMinutes }) {
+        const students = buildDefaultStudents();
+        return {
+          recordId,
+          className: String(className || 'Class Record').trim(),
+          startTime: startTime || '07:30',
+          graceMinutes: Math.max(0, parseInt(graceMinutes, 10) || 0),
+          students,
+          logsByDate: buildInitialLogs(students),
+          lastFeedback: 'No check-in or check-out logged yet.',
+          auditLog: []
+        };
+      }
+
+      function defaultState() {
+        return {
+          ui: {
+            phoneView: false,
+            activeTab: 'checkin',
+            direction: 'IN',
+            selectedStudentUid: null,
+            selectedDate: getDecDate(1),
+            selectedMonth: `${new Date().getFullYear()}-12`,
+            dashboardFilter: 'ALL'
+          },
+          session: {
+            email: null,
+            recordId: null
+          },
+          accounts: {}
+        };
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = storageRead();
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return base;
+          const merged = {
+            ui: { ...base.ui, ...(parsed.ui && typeof parsed.ui === 'object' ? parsed.ui : {}) },
+            session: { ...base.session, ...(parsed.session && typeof parsed.session === 'object' ? parsed.session : {}) },
+            accounts: parsed.accounts && typeof parsed.accounts === 'object' ? parsed.accounts : {}
+          };
+          if (!merged.ui.selectedMonth) merged.ui.selectedMonth = `${new Date().getFullYear()}-12`;
+          if (!merged.ui.selectedDate) merged.ui.selectedDate = getDecDate(1);
+          return merged;
+        } catch (_) {
+          return base;
+        }
+      }
+
+      let state = loadState();
+      let appInitialized = false;
+      let pendingReset = null;
+      let editingStudentUid = null;
+      let draftPhotoUrl = '';
+      let pendingReasonAction = null;
+
+      function saveState() {
+        storageWrite(JSON.stringify(state));
+      }
+
+      function currentAccount() {
+        const em = state.session && state.session.email;
+        if (!em || !state.accounts || !state.accounts[em]) return null;
+        return state.accounts[em];
+      }
+
+      function currentRecord() {
+        const acc = currentAccount();
+        if (!acc || !acc.records) return null;
+        const rid = state.session.recordId || acc.activeRecordId;
+        if (rid && acc.records[rid]) return acc.records[rid];
+        const keys = Object.keys(acc.records);
+        if (!keys.length) return null;
+        acc.activeRecordId = keys[0];
+        state.session.recordId = keys[0];
+        return acc.records[keys[0]];
+      }
+
+      function logAudit(rec, actionText, reasonText) {
+        if (!Array.isArray(rec.auditLog)) rec.auditLog = [];
+        const acc = currentAccount();
+        rec.auditLog.unshift({
+          id: `AUD-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+          time: `${state.ui.selectedDate || getDecDate(1)} · ${formatNow12h(new Date())}`,
+          action: actionText,
+          reason: reasonText || '',
+          actor: acc ? acc.email : 'Account'
+        });
+        rec.auditLog = rec.auditLog.slice(0, 150);
+      }
+
+      function getDayEntry(rec, dateStr, studentUid) {
+        const dayMap = rec.logsByDate && rec.logsByDate[dateStr];
+        const entry = dayMap && dayMap[studentUid];
+        if (!entry || !entry.status || entry.status === 'unset') {
+          return { key: 'unset', code: '·', label: 'Unset', timeIn: '—', timeOut: '—', reason: '' };
+        }
+        if (entry.status === 'present') {
+          return { key: 'present', code: 'P', label: 'Present', timeIn: entry.timeIn || '—', timeOut: entry.timeOut || '—', reason: entry.reason || '' };
+        }
+        if (entry.status === 'late') {
+          return { key: 'late', code: 'L', label: 'Late', timeIn: entry.timeIn || '—', timeOut: entry.timeOut || '—', reason: entry.reason || '' };
+        }
+        if (entry.status === 'excused') {
+          return { key: 'excused', code: 'E', label: 'Excused', timeIn: entry.timeIn || '—', timeOut: entry.timeOut || '—', reason: entry.reason || '' };
+        }
+        return { key: 'absent', code: 'A', label: 'Absent', timeIn: entry.timeIn || '—', timeOut: entry.timeOut || '—', reason: entry.reason || '' };
+      }
+
+      /* ==================================================================
+         NOTICES, MODALS & SCREEN SWITCHING
+      ================================================================== */
+      function setNotice(noticeId, textId, msg, tone) {
+        const el = document.getElementById(noticeId);
+        const txt = document.getElementById(textId);
+        if (!el || !txt) return;
+        el.className = `notice notice-${tone || 'info'}`;
+        txt.textContent = msg;
+        el.style.display = 'flex';
+      }
+
+      function hideNotice(noticeId) {
+        const el = document.getElementById(noticeId);
+        if (el) el.style.display = 'none';
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('is-open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('is-open');
+      }
+
+      function applyPhoneView() {
+        if (state.ui.phoneView) {
+          document.body.classList.add('phone-view');
+        } else {
+          document.body.classList.remove('phone-view');
+        }
+        const btn = document.getElementById('btn-toggle-phone-view');
+        if (btn) btn.textContent = state.ui.phoneView ? 'Full View' : 'Phone View';
+      }
+
+      function syncScreen() {
+        applyPhoneView();
+        const loginScreen = document.getElementById('screen-login');
+        const appScreen = document.getElementById('screen-app');
+        const acc = currentAccount();
+        const rec = currentRecord();
+
+        if (!acc || !rec) {
+          loginScreen.classList.add('is-active');
+          appScreen.classList.remove('is-active');
+          return;
+        }
+
+        loginScreen.classList.remove('is-active');
+        appScreen.classList.add('is-active');
+        renderWorkspace();
+      }
+
+      /* ==================================================================
+         PORTAL: SIGN IN, CREATE ACCOUNT & FORGOT PASSWORD
+      ================================================================== */
+      function handleLoginSubmit(e) {
+        e.preventDefault();
+        hideNotice('login-notice');
+
+        const email = normalizeEmail(document.getElementById('login-email').value);
+        const password = document.getElementById('login-password').value;
+
+        if (!email || !password) {
+          setNotice('login-notice', 'login-notice-text', 'Enter your Gmail address and password.', 'warning');
+          return;
+        }
+
+        const acc = state.accounts && state.accounts[email];
+        if (!acc) {
+          setNotice('login-notice', 'login-notice-text', 'No account found for that Gmail. Click Create Account.', 'error');
+          return;
+        }
+
+        if (acc.password !== password) {
+          playAlertTone();
+          const card = document.getElementById('login-card');
+          if (card) {
+            card.classList.remove('shake-card');
+            void card.offsetWidth;
+            card.classList.add('shake-card');
+          }
+          setNotice('login-notice', 'login-notice-text', 'Incorrect password', 'error');
+          return;
+        }
+
+        const recKeys = Object.keys(acc.records || {});
+        if (!recKeys.length) {
+          const rid = `REC-${Date.now()}`;
+          acc.records = {
+            [rid]: makeClassRecord({ recordId: rid, className: 'Class Record', startTime: '07:30', graceMinutes: 15 })
+          };
+          acc.activeRecordId = rid;
+        } else if (!acc.activeRecordId || !acc.records[acc.activeRecordId]) {
+          acc.activeRecordId = recKeys[0];
+        }
+
+        state.session.email = email;
+        state.session.recordId = acc.activeRecordId;
+        state.ui.selectedStudentUid = null;
+        saveState();
+
+        document.getElementById('login-password').value = '';
+        syncScreen();
+        setNotice('app-notice', 'app-notice-text', `Signed in as ${email}.`, 'success');
+      }
+
+      function openCreateAccountModal() {
+        hideNotice('create-notice');
+        document.getElementById('form-create-account').reset();
+        document.getElementById('create-start-time').value = '07:30';
+        document.getElementById('create-grace-min').value = '15';
+        openModal('modal-create-account');
+      }
+
+      function handleCreateAccountSubmit(e) {
+        e.preventDefault();
+        hideNotice('create-notice');
+
+        const email = normalizeEmail(document.getElementById('create-email').value);
+        const password = document.getElementById('create-password').value;
+        const className = document.getElementById('create-class-name').value.trim();
+        const startTime = document.getElementById('create-start-time').value || '07:30';
+        const graceMinutes = Math.max(0, parseInt(document.getElementById('create-grace-min').value, 10) || 0);
+
+        if (!email || !isValidEmail(email)) {
+          setNotice('create-notice', 'create-notice-text', 'Please enter a valid Gmail address.', 'warning');
+          return;
+        }
+        if (!password || password.length < 4) {
+          setNotice('create-notice', 'create-notice-text', 'Password must be at least 4 characters.', 'warning');
+          return;
+        }
+        if (!className) {
+          setNotice('create-notice', 'create-notice-text', 'Please enter a Class Name.', 'warning');
+          return;
+        }
+        if (state.accounts && state.accounts[email]) {
+          setNotice('create-notice', 'create-notice-text', 'An account with this Gmail already exists.', 'error');
+          return;
+        }
+
+        const rid = `REC-${Date.now()}`;
+        const rec = makeClassRecord({ recordId: rid, className, startTime, graceMinutes });
+        logAudit(rec, `Account & class record "${className}" created`, 'Initial account setup');
+
+        if (!state.accounts || typeof state.accounts !== 'object') state.accounts = {};
+        state.accounts[email] = {
+          email,
+          password,
+          activeRecordId: rid,
+          records: { [rid]: rec }
+        };
+
+        state.session.email = email;
+        state.session.recordId = rid;
+        state.ui.selectedStudentUid = null;
+        saveState();
+        playChimeTone();
+
+        closeModal('modal-create-account');
+        syncScreen();
+        setNotice('app-notice', 'app-notice-text', `Created account for ${email} and opened "${className}".`, 'success');
+      }
+
+      function openForgotModal() {
+        hideNotice('forgot-notice');
+        const typedEmail = normalizeEmail(document.getElementById('login-email').value);
+        document.getElementById('forgot-email').value = typedEmail;
+        document.getElementById('forgot-code').value = '';
+        document.getElementById('forgot-new-pw').value = '';
+        document.getElementById('forgot-confirm-pw').value = '';
+
+        const msgCard = document.getElementById('gmail-reset-message-card');
+        if (pendingReset && Date.now() < pendingReset.expiresAt) {
+          document.getElementById('gmail-msg-recipient').textContent = pendingReset.email;
+          document.getElementById('gmail-msg-code').textContent = pendingReset.code;
+          msgCard.style.display = 'grid';
+        } else {
+          msgCard.style.display = 'none';
+        }
+        openModal('modal-forgot-password');
+      }
+
+      function handleSendResetCode(e) {
+        e.preventDefault();
+        hideNotice('forgot-notice');
+        const email = normalizeEmail(document.getElementById('forgot-email').value);
+        if (!email || !isValidEmail(email)) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'Enter a valid Gmail address.', 'warning');
+          return;
+        }
+        if (!state.accounts || !state.accounts[email]) {
+          playAlertTone();
+          setNotice('forgot-notice', 'forgot-notice-text', 'No account found with that Gmail address.', 'error');
+          return;
+        }
+
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        pendingReset = {
+          email,
+          code,
+          expiresAt: Date.now() + 10 * 60 * 1000
+        };
+
+        document.getElementById('gmail-msg-recipient').textContent = email;
+        document.getElementById('gmail-msg-code').textContent = code;
+        document.getElementById('gmail-reset-message-card').style.display = 'grid';
+        document.getElementById('forgot-code').value = '';
+
+        playChimeTone();
+        setNotice('forgot-notice', 'forgot-notice-text', `6-digit reset code generated for ${email} (valid 10 minutes).`, 'success');
+      }
+
+      function handleFillCode() {
+        if (!pendingReset || Date.now() >= pendingReset.expiresAt) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'No active reset code. Send a reset code first.', 'warning');
+          return;
+        }
+        document.getElementById('forgot-code').value = pendingReset.code;
+        setNotice('forgot-notice', 'forgot-notice-text', 'Filled 6-digit code into Step 2.', 'info');
+      }
+
+      function handleResetPassword(e) {
+        e.preventDefault();
+        hideNotice('forgot-notice');
+        const email = normalizeEmail(document.getElementById('forgot-email').value);
+        const code = String(document.getElementById('forgot-code').value || '').trim();
+        const newPw = document.getElementById('forgot-new-pw').value;
+        const confirmPw = document.getElementById('forgot-confirm-pw').value;
+
+        if (!email || !state.accounts || !state.accounts[email]) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'Enter a valid registered Gmail address.', 'error');
+          return;
+        }
+        if (!pendingReset || pendingReset.email !== email) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'Send a 6-digit reset code for this Gmail first.', 'warning');
+          return;
+        }
+        if (Date.now() >= pendingReset.expiresAt) {
+          pendingReset = null;
+          playAlertTone();
+          setNotice('forgot-notice', 'forgot-notice-text', 'Reset code expired after 10 minutes. Send a new code.', 'error');
+          return;
+        }
+        if (code !== pendingReset.code) {
+          playAlertTone();
+          setNotice('forgot-notice', 'forgot-notice-text', 'Incorrect 6-digit reset code.', 'error');
+          return;
+        }
+        if (!newPw || newPw.length < 4) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'New password must be at least 4 characters.', 'warning');
+          return;
+        }
+        if (newPw !== confirmPw) {
+          setNotice('forgot-notice', 'forgot-notice-text', 'Passwords do not match.', 'warning');
+          return;
+        }
+
+        state.accounts[email].password = newPw;
+        pendingReset = null;
+        saveState();
+        playChimeTone();
+
+        closeModal('modal-forgot-password');
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').value = '';
+        setNotice('login-notice', 'login-notice-text', 'Password reset successful. Sign in with your new password.', 'success');
+      }
+
+      /* ==================================================================
+         REASON MODAL HANDLER (FOR ID BLOCK OVERRIDES & DAILY CHART EDITS)
+      ================================================================== */
+      function requestReason(title, desc, onConfirm) {
+        pendingReasonAction = onConfirm;
+        document.getElementById('reason-modal-title').textContent = title;
+        document.getElementById('reason-modal-desc').textContent = desc;
+        document.getElementById('reason-input').value = '';
+        openModal('modal-reason');
+      }
+
+      function handleReasonFormSubmit(e) {
+        e.preventDefault();
+        const reason = document.getElementById('reason-input').value.trim();
+        if (!reason) {
+          playAlertTone();
+          setNotice('app-notice', 'app-notice-text', 'A non-empty reason is required.', 'warning');
+          return;
+        }
+        const cb = pendingReasonAction;
+        pendingReasonAction = null;
+        closeModal('modal-reason');
+        if (typeof cb === 'function') cb(reason);
+      }
+
+      /* ==================================================================
+         CHECK-IN / OUT ENGINE
+      ================================================================== */
+      function performAttendanceLog(studentUid, forcedDir, overrideReason) {
+        const rec = currentRecord();
+        if (!rec) return;
+        const student = (rec.students || []).find((s) => s.uid === studentUid);
+        if (!student) return;
+
+        const dateStr = state.ui.selectedDate || getDecDate(1);
+        const dir = forcedDir === 'IN' || forcedDir === 'OUT' ? forcedDir : (state.ui.direction === 'OUT' ? 'OUT' : 'IN');
+        const now = new Date();
+        const nowLabel = formatNow12h(now);
+
+        if (!rec.logsByDate[dateStr]) rec.logsByDate[dateStr] = {};
+        const prev = rec.logsByDate[dateStr][student.uid] || { status: 'unset', timeIn: '—', timeOut: '—', reason: '' };
+
+        if (student.idStatus !== 'active' && !overrideReason) {
+          const idLabel = student.idStatus === 'expired' ? 'Expired' : 'Replaced';
+          playAlertTone();
+          const msg = `${student.name} (${student.studentId}) has a ${idLabel} ID — check-in/out blocked unless overridden with a reason.`;
+          rec.lastFeedback = msg;
+          logAudit(rec, `Blocked ${dir} for ${student.name} (${idLabel} ID)`, 'ID status is not Active');
+          saveState();
+          renderWorkspace();
+          setNotice('app-notice', 'app-notice-text', msg, 'error');
+          return;
+        }
+
+        if (dir === 'IN') {
+          const startMins = parseHHMM(rec.startTime);
+          const cutoffMins = startMins + (Number(rec.graceMinutes) || 0);
+          const curMins = now.getHours() * 60 + now.getMinutes();
+          const status = curMins > cutoffMins ? 'late' : 'present';
+          const reason = overrideReason || (status === 'late' ? `Arrived at ${nowLabel} after grace period` : `Checked in at ${nowLabel}`);
+
+          rec.logsByDate[dateStr][student.uid] = {
+            ...prev,
+            status,
+            timeIn: nowLabel,
+            reason
+          };
+
+          const msg = `${student.name} checked IN at ${nowLabel} (${status.toUpperCase()}).`;
+          rec.lastFeedback = msg;
+          logAudit(
+            rec,
+            overrideReason ? `Overrode ID & checked IN ${student.name} (${status.toUpperCase()})` : `Checked IN ${student.name} (${status.toUpperCase()}) at ${nowLabel}`,
+            reason
+          );
+        } else {
+          const nextStatus = prev.status === 'late' || prev.status === 'excused' ? prev.status : 'present';
+          const reason = overrideReason || `Checked out at ${nowLabel}`;
+          rec.logsByDate[dateStr][student.uid] = {
+            ...prev,
+            status: nextStatus,
+            timeIn: prev.timeIn && prev.timeIn !== '—' ? prev.timeIn : nowLabel,
+            timeOut: nowLabel,
+            reason
+          };
+
+          const msg = `${student.name} checked OUT at ${nowLabel}.`;
+          rec.lastFeedback = msg;
+          logAudit(
+            rec,
+            overrideReason ? `Overrode ID & checked OUT ${student.name} at ${nowLabel}` : `Checked OUT ${student.name} at ${nowLabel}`,
+            reason
+          );
+        }
+
+        saveState();
+        playChimeTone();
+        renderWorkspace();
+        setNotice('app-notice', 'app-notice-text', rec.lastFeedback, 'success');
+      }
+
+      function handleAttendanceAction(studentUid, forcedDir) {
+        const rec = currentRecord();
+        if (!rec) return;
+        const student = (rec.students || []).find((s) => s.uid === studentUid);
+        if (!student) return;
+
+        if (student.idStatus !== 'active') {
+          const idLabel = student.idStatus === 'expired' ? 'Expired' : 'Replaced';
+          requestReason(
+            `Override ${idLabel} ID`,
+            `${student.name} (${student.studentId}) has a ${idLabel} ID. Enter a reason to override and log ${forcedDir || state.ui.direction}, or cancel to block.`,
+            (reason) => performAttendanceLog(studentUid, forcedDir, reason)
+          );
+          return;
+        }
+
+        performAttendanceLog(studentUid, forcedDir, '');
+      }
+
+      /* ==================================================================
+         RENDERING WORKSPACE TABS
+      ================================================================== */
+      function renderAvatar(student, sizePx) {
+        const dim = sizePx || 52;
+        if (student && student.photoDataUrl) {
+          return `<span class="avatar-circle" style="width:${dim}px;height:${dim}px;"><img src="${student.photoDataUrl}" alt="${escapeHtml(student.name)}" /></span>`;
+        }
+        return `<span class="avatar-circle" style="width:${dim}px;height:${dim}px;font-size:${Math.max(12, Math.round(dim * 0.28))}px;">${escapeHtml(getInitials(student ? student.name : 'ST'))}</span>`;
+      }
+
+      function switchTab(tabName) {
+        const allowed = ['checkin', 'dashboard', 'chart', 'students', 'audit'];
+        state.ui.activeTab = allowed.includes(tabName) ? tabName : 'checkin';
+        saveState();
+
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.style.display = p.id === `tab-${state.ui.activeTab}` ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+          if (b.dataset.tab === state.ui.activeTab) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        });
+      }
+
+      function renderWorkspace() {
+        const acc = currentAccount();
+        const rec = currentRecord();
+        if (!acc || !rec) return;
+
+        const dateStr = state.ui.selectedDate || getDecDate(1);
+        document.getElementById('ws-class-title').textContent = rec.className;
+        document.getElementById('ws-teacher-email').textContent = acc.email;
+        document.getElementById('ws-schedule-pill').textContent =
+          `Start ${formatMins12h(parseHHMM(rec.startTime))} · +${rec.graceMinutes}m`;
+
+        renderCheckIn(rec, dateStr);
+        renderDashboard(rec, dateStr);
+        renderDailyChart(rec);
+        renderStudents(rec);
+        renderAudit(rec);
+        switchTab(state.ui.activeTab);
+      }
+
+      function renderCheckIn(rec, dateStr) {
+        document.getElementById('checkin-date').value = dateStr;
+        const isOut = state.ui.direction === 'OUT';
+        document.getElementById('btn-mode-in').className = isOut ? '' : 'btn-primary';
+        document.getElementById('btn-mode-out').className = isOut ? 'btn-primary' : '';
+
+        const q = (document.getElementById('checkin-search').value || '').trim().toLowerCase();
+        const allStudents = rec.students || [];
+        const list = allStudents.filter((s) => {
+          if (!q) return true;
+          return s.name.toLowerCase().includes(q) || s.studentId.toLowerCase().includes(q);
+        });
+
+        document.getElementById('checkin-roster-count').textContent = `${list.length} / ${allStudents.length}`;
+        document.getElementById('checkin-last-feedback').textContent = rec.lastFeedback || 'No check-in or check-out logged yet.';
+
+        const sel = allStudents.find((s) => s.uid === state.ui.selectedStudentUid);
+        const selBox = document.getElementById('checkin-selected-box');
+        if (!sel) {
+          selBox.innerHTML = `<div style="font-size:13px;color:var(--taupe);text-align:center;">Select a student on the right or tap IN / OUT on any row.</div>`;
+        } else {
+          const st = getDayEntry(rec, dateStr, sel.uid);
+          selBox.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${renderAvatar(sel, 46)}
+                <div>
+                  <div style="font-weight:700;">${escapeHtml(sel.name)}</div>
+                  <div class="font-mono-num" style="font-size:12px;color:var(--taupe);">${escapeHtml(sel.studentId)} · ID: ${escapeHtml(sel.idStatus.toUpperCase())}</div>
+                </div>
+              </div>
+              <span class="badge badge-${st.key}">${escapeHtml(st.label)}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn-primary" data-log-uid="${escapeHtml(sel.uid)}" data-log-dir="IN">Log IN</button>
+              <button type="button" data-log-uid="${escapeHtml(sel.uid)}" data-log-dir="OUT">Log OUT</button>
+            </div>
+          `;
+        }
+
+        const listEl = document.getElementById('checkin-roster-list');
+        if (!list.length) {
+          listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--taupe);font-size:13px;">No matching students.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = list
+          .map((s) => {
+            const st = getDayEntry(rec, dateStr, s.uid);
+            const idTag = s.idStatus !== 'active'
+              ? `<span class="badge badge-absent" style="margin-left:6px;">${escapeHtml(s.idStatus)} ID</span>`
+              : '';
+            return `
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--hairline);border-radius:18px;background:var(--linen-bg);">
+                <div data-select-uid="${escapeHtml(s.uid)}" style="display:flex;align-items:center;gap:12px;cursor:pointer;flex:1;min-width:180px;">
+                  ${renderAvatar(s, 44)}
+                  <div>
+                    <div style="font-weight:700;">${escapeHtml(s.name)}${idTag}</div>
+                    <div class="font-mono-num" style="font-size:12px;color:var(--taupe);">${escapeHtml(s.studentId)} · In: ${escapeHtml(st.timeIn)} · Out: ${escapeHtml(st.timeOut)}</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="badge badge-${st.key}">${escapeHtml(st.label)}</span>
+                  <button type="button" class="btn-primary" style="padding:0 14px;" data-log-uid="${escapeHtml(s.uid)}" data-log-dir="IN">IN</button>
+                  <button type="button" style="padding:0 14px;" data-log-uid="${escapeHtml(s.uid)}" data-log-dir="OUT">OUT</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderDashboard(rec, dateStr) {
+        document.getElementById('dashboard-date').value = dateStr;
+        const students = rec.students || [];
+        const entries = students.map((s) => ({ s, st: getDayEntry(rec, dateStr, s.uid) }));
+
+        document.getElementById('stat-all').textContent = String(entries.length);
+        document.getElementById('stat-present').textContent = String(entries.filter((x) => x.st.key === 'present').length);
+        document.getElementById('stat-late').textContent = String(entries.filter((x) => x.st.key === 'late').length);
+        document.getElementById('stat-absent').textContent = String(entries.filter((x) => x.st.key === 'absent').length);
+        document.getElementById('stat-excused').textContent = String(entries.filter((x) => x.st.key === 'excused').length);
+
+        const filter = state.ui.dashboardFilter || 'ALL';
+        document.querySelectorAll('#dashboard-filter-bar .tab-btn').forEach((btn) => {
+          if (btn.dataset.filter === filter) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        });
+
+        const filtered = filter === 'ALL' ? entries : entries.filter((x) => x.st.key === filter);
+        const tbody = document.getElementById('dashboard-tbody');
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--taupe);padding:20px;">No students in this filter.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(({ s, st }) => {
+            const curVal = st.key === 'unset' ? 'absent' : st.key;
+            return `
+              <tr>
+                <td>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    ${renderAvatar(s, 38)}
+                    <div>
+                      <div style="font-weight:700;">${escapeHtml(s.name)}</div>
+                      <div class="font-mono-num" style="font-size:11px;color:var(--taupe);">${escapeHtml(s.studentId)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="font-mono-num" style="font-size:12px;">In: ${escapeHtml(st.timeIn)}<br/>Out: ${escapeHtml(st.timeOut)}</td>
+                <td><span class="badge badge-${st.key}">${escapeHtml(st.label)}</span></td>
+                <td>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                    <select data-override-status="${escapeHtml(s.uid)}" class="field" style="width:auto;min-height:38px;padding:6px 10px;font-size:12px;">
+                      <option value="present" ${curVal === 'present' ? 'selected' : ''}>Present</option>
+                      <option value="late" ${curVal === 'late' ? 'selected' : ''}>Late</option>
+                      <option value="absent" ${curVal === 'absent' ? 'selected' : ''}>Absent</option>
+                      <option value="excused" ${curVal === 'excused' ? 'selected' : ''}>Excused</option>
+                    </select>
+                    <input type="text" data-override-reason="${escapeHtml(s.uid)}" placeholder="Reason..." class="field" style="width:160px;min-height:38px;padding:6px 10px;font-size:12px;" />
+                    <button type="button" class="btn-primary" style="min-height:38px;padding:0 14px;font-size:12px;" data-override-save="${escapeHtml(s.uid)}">Save</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function renderDailyChart(rec) {
+        const monthVal = state.ui.selectedMonth || `${new Date().getFullYear()}-12`;
+        document.getElementById('chart-month').value = monthVal;
+
+        const [yPart, mPart] = monthVal.split('-');
+        const yr = parseInt(yPart, 10) || new Date().getFullYear();
+        const mo = parseInt(mPart, 10) || 12;
+        const daysCount = new Date(yr, mo, 0).getDate();
+        const monthTitle = new Date(yr, mo - 1, 1).toLocaleDateString([], { month: 'long', year: 'numeric' });
+        document.getElementById('chart-title').textContent = `Daily Class Chart · ${monthTitle}`;
+
+        const dayThs = Array.from({ length: daysCount }, (_, idx) => {
+          const d = idx + 1;
+          return `<th style="text-align:center;padding:8px 4px;min-width:34px;">${d}</th>`;
+        }).join('');
+
+        document.getElementById('chart-thead').innerHTML = `
+          <tr>
+            <th style="min-width:150px;">Student</th>
+            ${dayThs}
+            <th style="text-align:center;">P</th>
+            <th style="text-align:center;">L</th>
+            <th style="text-align:center;">A</th>
+            <th style="text-align:center;">E</th>
+          </tr>
+        `;
+
+        const students = rec.students || [];
+        const tbody = document.getElementById('chart-tbody');
+        if (!students.length) {
+          tbody.innerHTML = `<tr><td colspan="${daysCount + 5}" style="text-align:center;color:var(--taupe);padding:20px;">No students yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = students
+          .map((s) => {
+            let p = 0, l = 0, a = 0, e = 0;
+            const tds = Array.from({ length: daysCount }, (_, idx) => {
+              const dayNum = idx + 1;
+              const iso = `${monthVal}-${String(dayNum).padStart(2, '0')}`;
+              const st = getDayEntry(rec, iso, s.uid);
+              if (st.key === 'present') p += 1;
+              else if (st.key === 'late') l += 1;
+              else if (st.key === 'absent') a += 1;
+              else if (st.key === 'excused') e += 1;
+
+              const clsMap = {
+                present: 'day-cell-p',
+                late: 'day-cell-l',
+                absent: 'day-cell-a',
+                excused: 'day-cell-e',
+                unset: 'day-cell-u'
+              };
+              return `
+                <td style="text-align:center;padding:5px 3px;">
+                  <button
+                    type="button"
+                    class="day-cell-btn ${clsMap[st.key] || 'day-cell-u'}"
+                    title="${escapeHtml(s.name)} · ${monthTitle} Day ${dayNum}: ${escapeHtml(st.label)}"
+                    data-chart-uid="${escapeHtml(s.uid)}"
+                    data-chart-date="${escapeHtml(iso)}"
+                  >${st.code}</button>
+                </td>
+              `;
+            }).join('');
+
+            return `
+              <tr>
+                <td style="font-weight:700;">${escapeHtml(s.name)} <span class="font-mono-num" style="font-size:11px;color:var(--taupe);font-weight:400;">(${escapeHtml(s.studentId)})</span></td>
+                ${tds}
+                <td class="font-mono-num" style="text-align:center;font-weight:700;color:var(--olive);">${p}</td>
+                <td class="font-mono-num" style="text-align:center;font-weight:700;color:var(--amber);">${l}</td>
+                <td class="font-mono-num" style="text-align:center;font-weight:700;color:var(--rose);">${a}</td>
+                <td class="font-mono-num" style="text-align:center;font-weight:700;color:var(--slate-info);">${e}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function renderStudents(rec) {
+        const listEl = document.getElementById('students-list');
+        const students = rec.students || [];
+        if (!students.length) {
+          listEl.innerHTML = `<div style="color:var(--taupe);font-size:13px;">No students added yet.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = students
+          .map((s) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--hairline);border-radius:18px;background:var(--linen-bg);">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                ${renderAvatar(s, 54)}
+                <div style="min-width:0;">
+                  <div style="font-weight:700;">${escapeHtml(s.name)}</div>
+                  <div class="font-mono-num" style="font-size:12px;color:var(--taupe);">ID: ${escapeHtml(s.studentId)}</div>
+                  <span class="badge ${s.idStatus === 'active' ? 'badge-present' : 'badge-absent'}" style="margin-top:4px;">${escapeHtml(s.idStatus)}</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" data-edit-student="${escapeHtml(s.uid)}">Edit</button>
+                <button type="button" class="btn-danger" data-delete-student="${escapeHtml(s.uid)}">Remove</button>
+              </div>
+            </div>
+          `)
+          .join('');
+      }
+
+      function renderAudit(rec) {
+        const listEl = document.getElementById('audit-list');
+        const logs = rec.auditLog || [];
+        if (!logs.length) {
+          listEl.innerHTML = `<div style="color:var(--taupe);font-size:13px;">No audit entries recorded yet.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = logs
+          .map((item) => `
+            <div style="padding:12px 14px;border:1px solid var(--hairline);border-radius:16px;background:var(--linen-bg);display:grid;gap:4px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;">
+                <span style="font-weight:700;">${escapeHtml(item.action)}</span>
+                <span class="font-mono-num" style="font-size:11px;color:var(--taupe);">${escapeHtml(item.time)}</span>
+              </div>
+              ${item.reason ? `<div style="font-size:12px;color:var(--ink);">Reason: ${escapeHtml(item.reason)}</div>` : ''}
+              <div style="font-size:11px;color:var(--taupe);">By: ${escapeHtml(item.actor)}</div>
+            </div>
+          `)
+          .join('');
+      }
+
+      /* ==================================================================
+         STUDENT MODAL, 160x160 CANVAS RESIZER, RECORDS, SYNC & CSV
+      ================================================================== */
+      function syncStudentPreview(nameVal, urlVal) {
+        const box = document.getElementById('student-photo-preview');
+        if (!box) return;
+        if (urlVal) {
+          box.innerHTML = `<img src="${urlVal}" alt="Student preview" />`;
+        } else {
+          box.textContent = getInitials(nameVal || 'ST');
+        }
+      }
+
+      function openStudentModal(uid) {
+        const rec = currentRecord();
+        if (!rec) return;
+        editingStudentUid = uid || null;
+        document.getElementById('input-student-photo').value = '';
+
+        if (uid) {
+          const s = (rec.students || []).find((item) => item.uid === uid);
+          if (!s) return;
+          document.getElementById('student-modal-heading').textContent = 'Edit Student & Photo';
+          document.getElementById('student-name').value = s.name;
+          document.getElementById('student-code').value = s.studentId;
+          document.getElementById('student-id-status').value = s.idStatus || 'active';
+          draftPhotoUrl = s.photoDataUrl || '';
+          syncStudentPreview(s.name, draftPhotoUrl);
+        } else {
+          document.getElementById('student-modal-heading').textContent = 'Add Student';
+          document.getElementById('form-student').reset();
+          document.getElementById('student-id-status').value = 'active';
+          draftPhotoUrl = '';
+          syncStudentPreview('ST', '');
+        }
+        openModal('modal-student');
+      }
+
+      function handleStudentPhotoUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 160;
+            canvas.height = 160;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              const sw = img.width || 160;
+              const sh = img.height || 160;
+              const side = Math.min(sw, sh);
+              const sx = Math.max(0, Math.floor((sw - side) / 2));
+              const sy = Math.max(0, Math.floor((sh - side) / 2));
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, 160, 160);
+              draftPhotoUrl = canvas.toDataURL('image/jpeg', 0.82);
+            } else {
+              draftPhotoUrl = String(ev.target.result || '');
+            }
+            syncStudentPreview(document.getElementById('student-name').value, draftPhotoUrl);
+          };
+          img.src = String(ev.target.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function handleStudentFormSubmit(e) {
+        e.preventDefault();
+        const rec = currentRecord();
+        if (!rec) return;
+
+        const name = document.getElementById('student-name').value.trim();
+        const studentId = document.getElementById('student-code').value.trim();
+        const idStatus = document.getElementById('student-id-status').value || 'active';
+
+        if (!name || !studentId) {
+          playAlertTone();
+          setNotice('app-notice', 'app-notice-text', 'Enter both Student Name and Student ID.', 'warning');
+          return;
+        }
+
+        if (editingStudentUid) {
+          const target = (rec.students || []).find((s) => s.uid === editingStudentUid);
+          if (target) {
+            target.name = name;
+            target.studentId = studentId;
+            target.idStatus = idStatus;
+            target.photoDataUrl = draftPhotoUrl;
+            logAudit(rec, `Updated student ${name} (${studentId})`, `ID status: ${idStatus}`);
+          }
+        } else {
+          rec.students.push({
+            uid: `STU-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            studentId,
+            name,
+            idStatus,
+            photoDataUrl: draftPhotoUrl
+          });
+          logAudit(rec, `Added student ${name} (${studentId})`, `ID status: ${idStatus}`);
+        }
+
+        saveState();
+        editingStudentUid = null;
+        draftPhotoUrl = '';
+        closeModal('modal-student');
+        renderWorkspace();
+        setNotice('app-notice', 'app-notice-text', `Saved student "${name}".`, 'success');
+      }
+
+      function openRecordsModal() {
+        const acc = currentAccount();
+        const rec = currentRecord();
+        if (!acc || !rec) return;
+
+        const listEl = document.getElementById('records-list');
+        const items = Object.values(acc.records || {});
+        listEl.innerHTML = items
+          .map((item) => {
+            const active = item.recordId === rec.recordId;
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--hairline);border-radius:14px;background:${active ? 'var(--linen-warm)' : 'var(--card-bg)'};">
+                <div>
+                  <div style="font-weight:700;font-size:13px;">${escapeHtml(item.className)}</div>
+                  <div class="font-mono-num" style="font-size:11px;color:var(--taupe);">${formatMins12h(parseHHMM(item.startTime))} · +${item.graceMinutes}m</div>
+                </div>
+                ${active
+                  ? '<span class="badge badge-present">Active</span>'
+                  : `<button type="button" style="min-height:36px;padding:0 14px;" data-switch-record="${escapeHtml(item.recordId)}">Switch</button>`
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        openModal('modal-records');
+      }
+
+      function handleNewRecordSubmit(e) {
+        e.preventDefault();
+        const acc = currentAccount();
+        if (!acc) return;
+
+        const className = document.getElementById('new-record-name').value.trim();
+        const startTime = document.getElementById('new-record-start').value || '07:30';
+        const graceMinutes = Math.max(0, parseInt(document.getElementById('new-record-grace').value, 10) || 0);
+
+        if (!className) {
+          playAlertTone();
+          setNotice('app-notice', 'app-notice-text', 'Enter a Class Name.', 'warning');
+          return;
+        }
+
+        const rid = `REC-${Date.now()}`;
+        const rec = makeClassRecord({ recordId: rid, className, startTime, graceMinutes });
+        logAudit(rec, `Created class record "${className}"`, 'New class record');
+        acc.records[rid] = rec;
+        acc.activeRecordId = rid;
+        state.session.recordId = rid;
+        state.ui.selectedStudentUid = null;
+        saveState();
+
+        document.getElementById('form-new-record').reset();
+        document.getElementById('new-record-start').value = '07:30';
+        document.getElementById('new-record-grace').value = '15';
+        closeModal('modal-records');
+        renderWorkspace();
+        setNotice('app-notice', 'app-notice-text', `Switched to "${className}".`, 'success');
+      }
+
+      function exportJsonBackup() {
+        const acc = currentAccount();
+        const rec = currentRecord();
+        if (rec) logAudit(rec, 'Exported JSON backup', 'Cross-device backup');
+        saveState();
+
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          accounts: state.accounts || {},
+          ui: state.ui
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `white-linen-attendance-backup-${state.ui.selectedDate || getDecDate(1)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (acc) renderWorkspace();
+        setNotice('app-notice', 'app-notice-text', 'Exported JSON backup.', 'success');
+      }
+
+      function importJsonBackup(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ''));
+            if (!parsed || typeof parsed !== 'object' || !parsed.accounts || typeof parsed.accounts !== 'object') {
+              throw new Error('Invalid JSON');
+            }
+            if (!state.accounts || typeof state.accounts !== 'object') state.accounts = {};
+            Object.keys(parsed.accounts).forEach((k) => {
+              const norm = normalizeEmail(k);
+              if (norm && parsed.accounts[k] && typeof parsed.accounts[k] === 'object') {
+                state.accounts[norm] = { ...parsed.accounts[k], email: norm };
+              }
+            });
+            if (parsed.ui && typeof parsed.ui === 'object') {
+              state.ui = {
+                ...state.ui,
+                phoneView: Boolean(parsed.ui.phoneView),
+                selectedMonth: parsed.ui.selectedMonth || state.ui.selectedMonth,
+                selectedDate: parsed.ui.selectedDate || state.ui.selectedDate
+              };
+            }
+            saveState();
+            e.target.value = '';
+            closeModal('modal-sync');
+            playChimeTone();
+            syncScreen();
+            setNotice(
+              currentAccount() ? 'app-notice' : 'login-notice',
+              currentAccount() ? 'app-notice-text' : 'login-notice-text',
+              'Imported JSON backup.',
+              'success'
+            );
+          } catch (_) {
+            e.target.value = '';
+            playAlertTone();
+            setNotice('app-notice', 'app-notice-text', 'Could not import JSON file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function exportChartCsv() {
+        const rec = currentRecord();
+        if (!rec) return;
+        const monthVal = state.ui.selectedMonth || `${new Date().getFullYear()}-12`;
+        const [yPart, mPart] = monthVal.split('-');
+        const yr = parseInt(yPart, 10) || new Date().getFullYear();
+        const mo = parseInt(mPart, 10) || 12;
+        const daysCount = new Date(yr, mo, 0).getDate();
+
+        const header = ['Student Name', 'Student ID', ...Array.from({ length: daysCount }, (_, i) => `Day ${i + 1}`), 'P', 'L', 'A', 'E'];
+        const rows = [header];
+
+        (rec.students || []).forEach((s) => {
+          let p = 0, l = 0, a = 0, e = 0;
+          const dayCols = Array.from({ length: daysCount }, (_, i) => {
+            const iso = `${monthVal}-${String(i + 1).padStart(2, '0')}`;
+            const st = getDayEntry(rec, iso, s.uid);
+            if (st.key === 'present') { p += 1; return 'P'; }
+            if (st.key === 'late') { l += 1; return 'L'; }
+            if (st.key === 'absent') { a += 1; return 'A'; }
+            if (st.key === 'excused') { e += 1; return 'E'; }
+            return '·';
+          });
+          rows.push([s.name, s.studentId, ...dayCols, p, l, a, e]);
+        });
+
+        const csv = rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `daily-class-chart-${monthVal}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        setNotice('app-notice', 'app-notice-text', `Downloaded CSV for ${monthVal}.`, 'success');
+      }
+
+      /* ==================================================================
+         EVENT BINDING & SINGLE GUARDED initApp()
+      ================================================================== */
+      function bindAllEvents() {
+        document.getElementById('form-login').addEventListener('submit', handleLoginSubmit);
+        document.getElementById('form-create-account').addEventListener('submit', handleCreateAccountSubmit);
+        document.getElementById('form-send-reset-code').addEventListener('submit', handleSendResetCode);
+        document.getElementById('form-reset-password').addEventListener('submit', handleResetPassword);
+        document.getElementById('form-new-record').addEventListener('submit', handleNewRecordSubmit);
+        document.getElementById('form-student').addEventListener('submit', handleStudentFormSubmit);
+        document.getElementById('form-reason').addEventListener('submit', handleReasonFormSubmit);
+
+        document.getElementById('input-student-photo').addEventListener('change', handleStudentPhotoUpload);
+        document.getElementById('input-import-json').addEventListener('change', importJsonBackup);
+
+        document.getElementById('student-name').addEventListener('input', (e) => {
+          if (!draftPhotoUrl) syncStudentPreview(e.target.value, '');
+        });
+
+        document.getElementById('checkin-date').addEventListener('change', (e) => {
+          if (e.target.value) {
+            state.ui.selectedDate = e.target.value;
+            saveState();
+            renderWorkspace();
+          }
+        });
+
+        document.getElementById('dashboard-date').addEventListener('change', (e) => {
+          if (e.target.value) {
+            state.ui.selectedDate = e.target.value;
+            saveState();
+            renderWorkspace();
+          }
+        });
+
+        document.getElementById('chart-month').addEventListener('change', (e) => {
+          if (/^\d{4}-\d{2}$/.test(e.target.value)) {
+            state.ui.selectedMonth = e.target.value;
+            saveState();
+            const rec = currentRecord();
+            if (rec) renderDailyChart(rec);
+          }
+        });
+
+        document.getElementById('checkin-search').addEventListener('input', () => {
+          const rec = currentRecord();
+          if (rec) renderCheckIn(rec, state.ui.selectedDate || getDecDate(1));
+        });
+
+        document.addEventListener('click', (e) => {
+          const el = e.target.closest('button, [data-select-uid], [data-chart-uid]');
+          if (!el) return;
+
+          if (el.dataset.dismissNotice) {
+            hideNotice(el.dataset.dismissNotice);
+            return;
+          }
+
+          if (el.dataset.closeModal) {
+            closeModal(el.dataset.closeModal);
+            return;
+          }
+
+          const id = el.id;
+          if (id === 'btn-open-create-account') {
+            openCreateAccountModal();
+            return;
+          }
+          if (id === 'btn-open-forgot') {
+            openForgotModal();
+            return;
+          }
+          if (id === 'btn-fill-reset-code') {
+            handleFillCode();
+            return;
+          }
+          if (id === 'btn-toggle-phone-view') {
+            state.ui.phoneView = !state.ui.phoneView;
+            saveState();
+            applyPhoneView();
+            return;
+          }
+          if (id === 'btn-sign-out') {
+            state.session.email = null;
+            state.session.recordId = null;
+            state.ui.selectedStudentUid = null;
+            saveState();
+            syncScreen();
+            setNotice('login-notice', 'login-notice-text', 'Signed out.', 'info');
+            return;
+          }
+          if (id === 'btn-open-records') {
+            openRecordsModal();
+            return;
+          }
+          if (el.dataset.switchRecord) {
+            const acc = currentAccount();
+            const rid = el.dataset.switchRecord;
+            if (acc && acc.records && acc.records[rid]) {
+              acc.activeRecordId = rid;
+              state.session.recordId = rid;
+              state.ui.selectedStudentUid = null;
+              saveState();
+              closeModal('modal-records');
+              renderWorkspace();
+              setNotice('app-notice', 'app-notice-text', `Switched to "${acc.records[rid].className}".`, 'success');
+            }
+            return;
+          }
+          if (id === 'btn-open-sync') {
+            openModal('modal-sync');
+            return;
+          }
+          if (id === 'btn-export-json') {
+            exportJsonBackup();
+            return;
+          }
+
+          if (el.dataset.tab) {
+            switchTab(el.dataset.tab);
+            return;
+          }
+
+          if (id === 'btn-mode-in') {
+            state.ui.direction = 'IN';
+            saveState();
+            const rec = currentRecord();
+            if (rec) renderCheckIn(rec, state.ui.selectedDate || getDecDate(1));
+            return;
+          }
+          if (id === 'btn-mode-out') {
+            state.ui.direction = 'OUT';
+            saveState();
+            const rec = currentRecord();
+            if (rec) renderCheckIn(rec, state.ui.selectedDate || getDecDate(1));
+            return;
+          }
+
+          if (el.dataset.logUid) {
+            handleAttendanceAction(el.dataset.logUid, el.dataset.logDir);
+            return;
+          }
+
+          if (el.dataset.selectUid) {
+            state.ui.selectedStudentUid = el.dataset.selectUid;
+            saveState();
+            const rec = currentRecord();
+            if (rec) renderCheckIn(rec, state.ui.selectedDate || getDecDate(1));
+            return;
+          }
+
+          if (el.dataset.filter) {
+            state.ui.dashboardFilter = el.dataset.filter;
+            saveState();
+            const rec = currentRecord();
+            if (rec) renderDashboard(rec, state.ui.selectedDate || getDecDate(1));
+            return;
+          }
+
+          if (el.dataset.overrideSave) {
+            const uid = el.dataset.overrideSave;
+            const rec = currentRecord();
+            if (!rec) return;
+            const student = (rec.students || []).find((s) => s.uid === uid);
+            if (!student) return;
+            const selEl = document.querySelector(`[data-override-status="${CSS.escape(uid)}"]`);
+            const reasonEl = document.querySelector(`[data-override-reason="${CSS.escape(uid)}"]`);
+            const nextStatus = selEl ? selEl.value : 'absent';
+            const reason = reasonEl ? reasonEl.value.trim() : '';
+
+            if (!reason) {
+              playAlertTone();
+              setNotice('app-notice', 'app-notice-text', `Enter a reason to override ${student.name}'s status.`, 'warning');
+              return;
+            }
+
+            const dateStr = state.ui.selectedDate || getDecDate(1);
+            if (!rec.logsByDate[dateStr]) rec.logsByDate[dateStr] = {};
+            const prev = rec.logsByDate[dateStr][uid] || {};
+            rec.logsByDate[dateStr][uid] = {
+              status: nextStatus,
+              timeIn: prev.timeIn || '—',
+              timeOut: prev.timeOut || '—',
+              reason
+            };
+            logAudit(rec, `Dashboard override for ${student.name} -> ${nextStatus.toUpperCase()}`, reason);
+            saveState();
+            playChimeTone();
+            renderWorkspace();
+            setNotice('app-notice', 'app-notice-text', `Updated ${student.name} to ${nextStatus.toUpperCase()}.`, 'success');
+            return;
+          }
+
+          if (el.dataset.chartUid && el.dataset.chartDate) {
+            const uid = el.dataset.chartUid;
+            const iso = el.dataset.chartDate;
+            const rec = currentRecord();
+            if (!rec) return;
+            const student = (rec.students || []).find((s) => s.uid === uid);
+            if (!student) return;
+
+            const cur = getDayEntry(rec, iso, uid);
+            const cycleOrder = ['unset', 'present', 'late', 'absent', 'excused'];
+            const nextKey = cycleOrder[(cycleOrder.indexOf(cur.key) + 1) % cycleOrder.length];
+
+            requestReason(
+              `Daily Chart Edit · ${iso}`,
+              `Change ${student.name}'s status on ${iso} from ${cur.label} to ${nextKey.toUpperCase()}. Enter a reason:`,
+              (reason) => {
+                if (!rec.logsByDate[iso]) rec.logsByDate[iso] = {};
+                if (nextKey === 'unset') {
+                  delete rec.logsByDate[iso][uid];
+                } else {
+                  const prev = rec.logsByDate[iso][uid] || {};
+                  rec.logsByDate[iso][uid] = {
+                    status: nextKey,
+                    timeIn: prev.timeIn || (nextKey === 'present' || nextKey === 'late' ? '7:20 AM' : '—'),
+                    timeOut: prev.timeOut || '—',
+                    reason
+                  };
+                }
+                logAudit(rec, `Chart cell ${iso} for ${student.name} -> ${nextKey.toUpperCase()}`, reason);
+                saveState();
+                playChimeTone();
+                renderWorkspace();
+                setNotice('app-notice', 'app-notice-text', `Updated ${student.name} on ${iso} to ${nextKey.toUpperCase()}.`, 'success');
+              }
+            );
+            return;
+          }
+
+          if (id === 'btn-export-csv') {
+            exportChartCsv();
+            return;
+          }
+
+          if (id === 'btn-print-chart' || id === 'btn-print-audit') {
+            window.print();
+            return;
+          }
+
+          if (id === 'btn-open-student-modal') {
+            openStudentModal(null);
+            return;
+          }
+
+          if (id === 'btn-clear-student-photo') {
+            draftPhotoUrl = '';
+            document.getElementById('input-student-photo').value = '';
+            syncStudentPreview(document.getElementById('student-name').value, '');
+            return;
+          }
+
+          if (el.dataset.editStudent) {
+            openStudentModal(el.dataset.editStudent);
+            return;
+          }
+
+          if (el.dataset.deleteStudent) {
+            const uid = el.dataset.deleteStudent;
+            const rec = currentRecord();
+            if (!rec) return;
+            const target = (rec.students || []).find((s) => s.uid === uid);
+            if (!target) return;
+            rec.students = (rec.students || []).filter((s) => s.uid !== uid);
+            if (state.ui.selectedStudentUid === uid) state.ui.selectedStudentUid = null;
+            Object.keys(rec.logsByDate || {}).forEach((d) => {
+              if (rec.logsByDate[d] && rec.logsByDate[d][uid]) delete rec.logsByDate[d][uid];
+            });
+            logAudit(rec, `Removed student ${target.name} (${target.studentId})`, 'Removed from class roster');
+            saveState();
+            renderWorkspace();
+            setNotice('app-notice', 'app-notice-text', `Removed ${target.name}.`, 'info');
+          }
+        });
+      }
+
+      function startClock() {
+        const update = () => {
+          const el = document.getElementById('ws-live-clock');
+          if (el) el.textContent = formatClockLive(new Date());
+        };
+        update();
+        setInterval(update, 1000);
+      }
+
+      function initApp() {
+        if (appInitialized) return;
+        appInitialized = true;
+
+        state = loadState();
+        saveState();
+        bindAllEvents();
+        startClock();
+        syncScreen();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp, { once: true });
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
